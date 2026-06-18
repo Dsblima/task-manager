@@ -1,0 +1,61 @@
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  Index,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
+import { CardEntity } from './Card';
+import { CommentEntity } from './Comment';
+import { ProjectEntity } from './Project';
+import { ProjectMemberEntity } from './ProjectMember';
+import { ActivityEntryEntity } from './ActivityEntry';
+
+@Entity({ name: 'users' })
+export class UserEntity {
+  @PrimaryGeneratedColumn('uuid')
+  public id!: string;
+
+  @Column({ type: 'varchar', length: 120 })
+  public name!: string;
+
+  @Index({ unique: true })
+  @Column({ type: 'varchar', length: 255 })
+  public email!: string;
+
+  @Column({ type: 'varchar', length: 255, name: 'password_hash' })
+  public passwordHash!: string;
+
+  @Column({ type: 'varchar', length: 512, nullable: true })
+  public image!: string | null;
+
+  @Column({ type: 'boolean', name: 'is_admin', default: false })
+  public isAdmin!: boolean;
+
+  @CreateDateColumn({ name: 'created_at' })
+  public createdAt!: Date;
+
+  @UpdateDateColumn({ name: 'updated_at' })
+  public updatedAt!: Date;
+
+  @OneToMany(() => CardEntity, (card) => card.createdBy)
+  public createdCards!: CardEntity[];
+
+  @OneToMany(() => CardEntity, (card) => card.assignedTo)
+  public assignedCards!: CardEntity[];
+
+  @OneToMany(() => CommentEntity, (comment) => comment.author)
+  public comments!: CommentEntity[];
+
+  @OneToMany(() => ProjectEntity, (project) => project.createdBy)
+  public createdProjects!: ProjectEntity[];
+
+  @OneToMany(() => ProjectMemberEntity, (membership) => membership.user)
+  public projectMemberships!: ProjectMemberEntity[];
+
+  @OneToMany(() => ActivityEntryEntity, (activity) => activity.actor)
+  public activityEntries!: ActivityEntryEntity[];
+}
+
