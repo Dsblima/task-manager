@@ -22,9 +22,12 @@ description: "Task list template for feature implementation"
 ## Path Conventions
 
 - **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- Shared project layers use `src/config/`, `src/types/`, `src/components/`,
+  `src/hooks/`, `src/services/`, `src/utils/`, and `src/assets/`
+- Feature-specific tests should prefer `tests/unit/`, `tests/component/`, and
+  `tests/integration/`
+- Paths shown below assume a single-project React web app - adjust based on
+  `plan.md` structure
 
 <!--
   ============================================================================
@@ -50,8 +53,8 @@ description: "Task list template for feature implementation"
 **Purpose**: Project initialization and basic structure
 
 - [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T002 Initialize React 19 + TypeScript + Vite project dependencies
+- [ ] T003 [P] Configure linting, formatting, and type-checking tools
 
 ---
 
@@ -63,12 +66,13 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T004 Create shared app shell and layout primitives
+- [ ] T005 [P] Define central configuration and theme access in `src/config/`
+- [ ] T006 [P] Create shared types and validation helpers in `src/types/`
+- [ ] T007 Build reusable service and utility helpers in `src/services/` and
+  `src/utils/`
+- [ ] T008 Configure error handling, empty states, and focus management
+- [ ] T009 Set up environment configuration and SEO defaults
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -84,15 +88,15 @@ Examples of foundational tasks (adjust based on your project):
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] Component test for [user journey] in tests/component/test_[name].ts
+- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].ts
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T012 [P] [US1] Create shared UI component in `src/components/[name].tsx`
+- [ ] T013 [P] [US1] Create supporting hook or utility in `src/hooks/[name].ts`
+- [ ] T014 [US1] Implement feature service in `src/services/[name].ts`
+- [ ] T015 [US1] Implement feature screen or section in `src/components/[name].tsx`
 - [ ] T016 [US1] Add validation and error handling
 - [ ] T017 [US1] Add logging for user story 1 operations
 
@@ -108,14 +112,14 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [P] [US2] Component test for [user journey] in tests/component/test_[name].ts
+- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].ts
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T020 [P] [US2] Create shared component in `src/components/[name].tsx`
+- [ ] T021 [US2] Implement supporting service in `src/services/[name].ts`
+- [ ] T022 [US2] Implement feature behavior in `src/components/[name].tsx`
 - [ ] T023 [US2] Integrate with User Story 1 components (if needed)
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
@@ -130,14 +134,14 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [P] [US3] Component test for [user journey] in tests/component/test_[name].ts
+- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].ts
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T026 [P] [US3] Create shared component in `src/components/[name].tsx`
+- [ ] T027 [US3] Implement supporting service in `src/services/[name].ts`
+- [ ] T028 [US3] Implement feature behavior in `src/components/[name].tsx`
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -155,6 +159,8 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX Code cleanup and refactoring
 - [ ] TXXX Performance optimization across all stories
 - [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
+- [ ] TXXX [P] Accessibility review and keyboard navigation checks
+- [ ] TXXX [P] SEO metadata and static rendering verification
 - [ ] TXXX Security hardening
 - [ ] TXXX Run quickstart.md validation
 

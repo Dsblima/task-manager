@@ -40,7 +40,14 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Stack remains React 19, TypeScript, and Vite.
+- Repository structure follows `src/config`, `src/types`, `src/components`,
+  `src/hooks`, `src/services`, `src/utils`, and `src/assets`.
+- User-facing customization stays centralized in `src/config.ts` or
+  `src/config/`.
+- Design system, accessibility, SEO, and static deployment constraints are
+  documented for the feature.
+- Any new dependency has a concrete technical justification.
 
 ## Project Structure
 
@@ -57,51 +64,30 @@ specs/[###-feature]/
 ```
 
 ### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
 src/
-├── models/
+├── config/
+├── types/
+├── components/
+├── hooks/
 ├── services/
-├── cli/
-└── lib/
+├── utils/
+└── assets/
 
 tests/
-├── contract/
-├── integration/
-└── unit/
+├── unit/
+├── component/
+└── integration/
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+design-system.md
+vite.config.ts
+tsconfig.json
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure Decision**: Single-project React web app with feature code under
+`src/`, shared configuration in `src/config/`, and static deployment assets
+kept Vite-compatible.
 
 ## Complexity Tracking
 
