@@ -26,8 +26,9 @@ description: "Task list template for feature implementation"
   `src/hooks/`, `src/services/`, `src/utils/`, and `src/assets/`
 - Feature-specific tests should prefer `tests/unit/`, `tests/component/`, and
   `tests/integration/`
-- Paths shown below assume a single-project React web app - adjust based on
-  `plan.md` structure
+- Paths shown below assume a single-project React web app by default - adjust
+  based on `plan.md` if the feature needs a separate persistence or backend
+  boundary
 
 <!--
   ============================================================================
@@ -68,11 +69,13 @@ Examples of foundational tasks (adjust based on your project):
 
 - [ ] T004 Create shared app shell and layout primitives
 - [ ] T005 [P] Define central configuration and theme access in `src/config/`
-- [ ] T006 [P] Create shared types and validation helpers in `src/types/`
-- [ ] T007 Build reusable service and utility helpers in `src/services/` and
+- [ ] T006 [P] Set up data access, database schema, and ORM mapping if the
+  feature persists data
+- [ ] T007 [P] Create shared types and validation helpers in `src/types/`
+- [ ] T008 Build reusable service and utility helpers in `src/services/` and
   `src/utils/`
-- [ ] T008 Configure error handling, empty states, and focus management
-- [ ] T009 Set up environment configuration and SEO defaults
+- [ ] T009 Configure error handling, empty states, and focus management
+- [ ] T010 Set up environment configuration, SEO defaults, and styling system
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -88,17 +91,17 @@ Examples of foundational tasks (adjust based on your project):
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Component test for [user journey] in tests/component/test_[name].ts
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].ts
+- [ ] T011 [P] [US1] Component test for [user journey] in tests/component/test_[name].ts
+- [ ] T012 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].ts
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create shared UI component in `src/components/[name].tsx`
-- [ ] T013 [P] [US1] Create supporting hook or utility in `src/hooks/[name].ts`
-- [ ] T014 [US1] Implement feature service in `src/services/[name].ts`
-- [ ] T015 [US1] Implement feature screen or section in `src/components/[name].tsx`
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T013 [P] [US1] Create shared UI component in `src/components/[name].tsx`
+- [ ] T014 [P] [US1] Create supporting hook or utility in `src/hooks/[name].ts`
+- [ ] T015 [US1] Implement feature service in `src/services/[name].ts`
+- [ ] T016 [US1] Implement feature screen or section in `src/components/[name].tsx`
+- [ ] T017 [US1] Add validation and error handling
+- [ ] T018 [US1] Add logging for user story 1 operations
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -112,15 +115,15 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T018 [P] [US2] Component test for [user journey] in tests/component/test_[name].ts
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].ts
+- [ ] T019 [P] [US2] Component test for [user journey] in tests/component/test_[name].ts
+- [ ] T020 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].ts
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create shared component in `src/components/[name].tsx`
-- [ ] T021 [US2] Implement supporting service in `src/services/[name].ts`
-- [ ] T022 [US2] Implement feature behavior in `src/components/[name].tsx`
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T021 [P] [US2] Create shared component in `src/components/[name].tsx`
+- [ ] T022 [US2] Implement supporting service in `src/services/[name].ts`
+- [ ] T023 [US2] Implement feature behavior in `src/components/[name].tsx`
+- [ ] T024 [US2] Integrate with User Story 1 components (if needed)
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -134,14 +137,14 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T024 [P] [US3] Component test for [user journey] in tests/component/test_[name].ts
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].ts
+- [ ] T025 [P] [US3] Component test for [user journey] in tests/component/test_[name].ts
+- [ ] T026 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].ts
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create shared component in `src/components/[name].tsx`
-- [ ] T027 [US3] Implement supporting service in `src/services/[name].ts`
-- [ ] T028 [US3] Implement feature behavior in `src/components/[name].tsx`
+- [ ] T027 [P] [US3] Create shared component in `src/components/[name].tsx`
+- [ ] T028 [US3] Implement supporting service in `src/services/[name].ts`
+- [ ] T029 [US3] Implement feature behavior in `src/components/[name].tsx`
 
 **Checkpoint**: All user stories should now be independently functional
 

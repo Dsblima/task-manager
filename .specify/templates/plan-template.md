@@ -41,13 +41,16 @@
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
 - Stack remains React 19, TypeScript, and Vite.
+- Supporting dependencies such as database drivers, TypeORM, and Tailwind CSS
+  are allowed when the feature justifies them.
 - Repository structure follows `src/config`, `src/types`, `src/components`,
   `src/hooks`, `src/services`, `src/utils`, and `src/assets`.
 - User-facing customization stays centralized in `src/config.ts` or
   `src/config/`.
 - Design system, accessibility, SEO, and static deployment constraints are
   documented for the feature.
-- Any new dependency has a concrete technical justification.
+- Any new dependency, including persistence or styling tooling, has a concrete
+  architectural justification.
 
 ## Project Structure
 
@@ -87,7 +90,8 @@ tsconfig.json
 
 **Structure Decision**: Single-project React web app with feature code under
 `src/`, shared configuration in `src/config/`, and static deployment assets
-kept Vite-compatible.
+kept Vite-compatible. If a feature requires persistence or server-side logic,
+document the isolated boundary and the deployment impact here.
 
 ## Complexity Tracking
 

@@ -1,15 +1,14 @@
 <!--
 Sync Impact Report
-Version change: unversioned template -> 1.0.0
+Version change: 1.0.0 -> 1.1.0
 Modified principles:
-- [PRINCIPLE_1_NAME] -> Static-First Simplicity
+- [PRINCIPLE_1_NAME] -> Pragmatic Simplicity
 - [PRINCIPLE_2_NAME] -> Config-Driven Customization
 - [PRINCIPLE_3_NAME] -> Typed Domain Boundaries
 - [PRINCIPLE_4_NAME] -> Reusable UI Composition
 - [PRINCIPLE_5_NAME] -> Quality, Accessibility, and Delivery Gates
 Added sections:
-- Architecture & Stack Requirements
-- Quality, Documentation & Release Gates
+- None
 Removed sections:
 - None
 Templates reviewed:
@@ -26,12 +25,13 @@ Deferred items:
 
 ## Core Principles
 
-### I. Static-First Simplicity
-The application MUST remain a simple, static-friendly product. Prefer the
-smallest solution that satisfies the current requirement. Do not introduce
-backend dependencies for rendering or core app usage, speculative abstractions,
-or extra infrastructure unless there is a clear, present-day need and an
-explicit trade-off justification.
+### I. Pragmatic Simplicity
+The application MUST remain simple and easy to reason about. Prefer the
+smallest solution that satisfies the current requirement. Avoid unnecessary
+dependencies, abstractions, and infrastructure. Database access, TypeORM,
+Tailwind CSS, and similar tooling are allowed when they solve a real product
+need and the plan documents why simpler options are insufficient. Every
+dependency MUST have a clear architectural justification.
 
 ### II. Config-Driven Customization
 All user-facing customization MUST live in `src/config.ts` or `src/config/`.
@@ -62,8 +62,14 @@ maintainability concerns MUST be addressed before release.
 
 ## Architecture & Stack Requirements
 
-The project stack is locked to React 19, TypeScript, and Vite. Exactly one icon
+The project stack defaults to React 19, TypeScript, and Vite. Exactly one icon
 library MAY be used across the codebase.
+
+Supporting dependencies such as database drivers, TypeORM, Tailwind CSS, and
+other narrowly-scoped tooling MAY be introduced when the feature requires them.
+When a feature needs persistence or server-side behavior, the implementation
+MUST isolate that concern in a clearly documented layer and describe the
+deployment implications in the plan.
 
 Repository structure MUST follow:
 
@@ -110,9 +116,10 @@ functional requirements, non-functional requirements, acceptance criteria,
 technical notes, and implementation plan. Changes with architectural impact
 MUST include the trade-offs, migration path, and affected dependencies.
 
-`vite build` output MUST work unchanged on static hosts such as GitHub Pages,
-Netlify, Vercel, and Cloudflare Pages. The application MUST not require a
-backend to render or deliver the primary user experience.
+`vite build` output SHOULD remain deployable to static hosts such as GitHub
+Pages, Netlify, Vercel, and Cloudflare Pages whenever the feature allows it.
+If a backend, database, or ORM-backed workflow is required, the plan MUST
+document the hosting model and why that trade-off is necessary.
 
 ## Governance
 
@@ -131,4 +138,4 @@ versioning applies to the constitution itself:
 All plans, specs, tasks, and implementation reviews MUST check compliance
 against this constitution before approval. The latest approved version is:
 
-**Version**: 1.0.0 | **Ratified**: 2026-06-18 | **Last Amended**: 2026-06-18
+**Version**: 1.1.0 | **Ratified**: 2026-06-18 | **Last Amended**: 2026-06-18
