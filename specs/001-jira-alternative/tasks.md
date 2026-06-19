@@ -32,17 +32,17 @@ implementation and testing of each story.
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create the monorepo workspace structure for `frontend/`, `backend/`,
+- [x] T001 Create the monorepo workspace structure for `frontend/`, `backend/`,
   and `docs/`, plus `design-system.md`
-- [ ] T002 Create root and package-level workspace manifests and TypeScript
+- [x] T002 Create root and package-level workspace manifests and TypeScript
   configuration in `package.json`, `frontend/package.json`,
   `backend/package.json`, and `tsconfig.base.json`
-- [ ] T003 [P] Scaffold the frontend Vite entry point and app shell in
+- [x] T003 [P] Scaffold the frontend Vite entry point and app shell in
   `frontend/src/main.tsx`, `frontend/src/App.tsx`, and
   `frontend/src/routes/index.tsx`
-- [ ] T004 [P] Scaffold the backend Express bootstrap in `backend/src/app.ts`,
+- [x] T004 [P] Scaffold the backend Express bootstrap in `backend/src/app.ts`,
   `backend/src/server.ts`, and `backend/src/routes/index.ts`
-- [ ] T005 [P] Establish the design system and centralized frontend config in
+- [x] T005 [P] Establish the design system and centralized frontend config in
   `design-system.md`, `frontend/src/config/app.ts`, `frontend/src/config/theme.ts`,
   and `frontend/src/config/seo.ts`
 
@@ -57,20 +57,20 @@ can be implemented
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T006 [P] Set up PostgreSQL access, TypeORM datasource wiring, and
+- [x] T006 [P] Set up PostgreSQL access, TypeORM datasource wiring, and
   migration bootstrap in `backend/src/database/data-source.ts` and
   `backend/src/migrations/0001-initial-schema.ts`
-- [ ] T007 [P] Define shared frontend and backend domain contracts in
+- [x] T007 [P] Define shared frontend and backend domain contracts in
   `frontend/src/types/auth.ts`, `frontend/src/types/domain.ts`,
   `backend/src/types/api.ts`, and `backend/src/types/domain.ts`
-- [ ] T008 [P] Implement password hashing, JWT helpers, and authorization
+- [x] T008 [P] Implement password hashing, JWT helpers, and authorization
   middleware in `backend/src/services/password.service.ts`,
   `backend/src/services/jwt.service.ts`, and `backend/src/middleware/auth.middleware.ts`
-- [ ] T009 [P] Build the frontend application shell, navigation layout, and
+- [x] T009 [P] Build the frontend application shell, navigation layout, and
   theme hook in `frontend/src/components/layout/AppShell.tsx`,
   `frontend/src/components/layout/Sidebar.tsx`,
   `frontend/src/components/layout/TopNav.tsx`, and `frontend/src/hooks/useTheme.ts`
-- [ ] T010 [P] Implement API client, request error handling, and validation
+- [x] T010 [P] Implement API client, request error handling, and validation
   helpers in `frontend/src/services/http.ts`, `frontend/src/services/apiClient.ts`,
   `backend/src/middleware/error-handler.ts`, `backend/src/validators/auth.validator.ts`,
   `backend/src/validators/project.validator.ts`, and
@@ -100,26 +100,26 @@ and verify the updated data is reflected in the UI.
 
 ### Implementation for User Story 1
 
-- [ ] T013 [P] [US1] Implement the `User` entity and persistence mapping in
+- [x] T013 [P] [US1] Implement the `User` entity and persistence mapping in
   `backend/src/entities/User.ts`
-- [ ] T014 [US1] Implement auth use cases for registration, login, and current
+- [x] T014 [US1] Implement auth use cases for registration, login, and current
   user lookup in `backend/src/services/auth.service.ts`
-- [ ] T015 [US1] Implement auth and profile controllers and routes in
+- [x] T015 [US1] Implement auth and profile controllers and routes in
   `backend/src/controllers/auth.controller.ts`,
   `backend/src/controllers/users.controller.ts`,
   `backend/src/routes/auth.routes.ts`, and
   `backend/src/routes/users.routes.ts`
-- [ ] T016 [P] [US1] Build the landing page and authentication screens in
+- [x] T016 [P] [US1] Build the landing page and authentication screens in
   `frontend/src/pages/LandingPage/LandingPage.tsx` and
   `frontend/src/pages/AuthPage/AuthPage.tsx`
-- [ ] T017 [P] [US1] Implement auth state and profile API hooks in
+- [x] T017 [P] [US1] Implement auth state and profile API hooks in
   `frontend/src/hooks/useAuth.ts`, `frontend/src/hooks/useProfile.ts`,
   `frontend/src/services/auth.service.ts`, and
   `frontend/src/services/users.service.ts`
-- [ ] T018 [US1] Build the profile page and avatar editing UI in
+- [x] T018 [US1] Build the profile page and avatar editing UI in
   `frontend/src/pages/ProfilePage/ProfilePage.tsx` and
   `frontend/src/components/profile/ProfileForm.tsx`
-- [ ] T019 [US1] Add authenticated navigation and route protection in
+- [x] T019 [US1] Add authenticated navigation and route protection in
   `frontend/src/routes/index.tsx` and
   `frontend/src/components/layout/ProtectedRoute.tsx`
 
@@ -144,32 +144,32 @@ board, add comments, and confirm the board and card detail views update.
 
 ### Implementation for User Story 2
 
-- [ ] T022 [P] [US2] Implement `Project`, `Card`, `Comment`, `ProjectMember`,
+- [x] T022 [P] [US2] Implement `Project`, `Card`, `Comment`, `ProjectMember`,
   and `ActivityEntry` entities in `backend/src/entities/Project.ts`,
   `backend/src/entities/Card.ts`, `backend/src/entities/Comment.ts`,
   `backend/src/entities/ProjectMember.ts`, and
   `backend/src/entities/ActivityEntry.ts`
-- [ ] T023 [P] [US2] Implement project, card, and comment repositories and
+- [x] T023 [P] [US2] Implement project, card, and comment repositories and
   services in `backend/src/repositories/project.repository.ts`,
   `backend/src/repositories/card.repository.ts`,
   `backend/src/repositories/comment.repository.ts`,
   `backend/src/services/project.service.ts`, and
   `backend/src/services/card.service.ts`
-- [ ] T024 [US2] Implement project, card, board, and comment controllers/routes
+- [x] T024 [US2] Implement project, card, board, and comment controllers/routes
   in `backend/src/controllers/projects.controller.ts`,
   `backend/src/controllers/cards.controller.ts`,
   `backend/src/routes/projects.routes.ts`, and
   `backend/src/routes/cards.routes.ts`
-- [ ] T025 [P] [US2] Build the dashboard, project page, card details page, and
+- [x] T025 [P] [US2] Build the dashboard, project page, card details page, and
   board components in `frontend/src/pages/DashboardPage/DashboardPage.tsx`,
   `frontend/src/pages/ProjectPage/ProjectPage.tsx`,
   `frontend/src/pages/CardDetailsPage/CardDetailsPage.tsx`, and
   `frontend/src/components/board/Board.tsx`
-- [ ] T026 [P] [US2] Implement project and card data hooks and API services in
+- [x] T026 [P] [US2] Implement project and card data hooks and API services in
   `frontend/src/hooks/useProjects.ts`, `frontend/src/hooks/useCards.ts`,
   `frontend/src/services/projects.service.ts`, and
   `frontend/src/services/cards.service.ts`
-- [ ] T027 [US2] Add the card modal, drag-and-drop status updates, comments,
+- [x] T027 [US2] Add the card modal, drag-and-drop status updates, comments,
   and activity history UI in `frontend/src/components/cards/CardModal.tsx`,
   `frontend/src/components/cards/CardHistory.tsx`, and
   `frontend/src/components/board/BoardColumn.tsx`
@@ -196,16 +196,16 @@ project; manage a user role; and reopen a completed card.
 
 ### Implementation for User Story 3
 
-- [ ] T030 [P] [US3] Implement admin-only controller routes for project
+- [x] T030 [P] [US3] Implement admin-only controller routes for project
   archiving, user role changes, user removal, and card reopen in
   `backend/src/controllers/admin.controller.ts` and
   `backend/src/routes/admin.routes.ts`
-- [ ] T031 [P] [US3] Extend backend services and repositories for admin
+- [x] T031 [P] [US3] Extend backend services and repositories for admin
   workflows in `backend/src/services/admin.service.ts`,
   `backend/src/repositories/user.repository.ts`,
   `backend/src/repositories/project.repository.ts`, and
   `backend/src/repositories/card.repository.ts`
-- [ ] T032 [P] [US3] Build the admin page and management tables in
+- [x] T032 [P] [US3] Build the admin page and management tables in
   `frontend/src/pages/AdminPage/AdminPage.tsx`,
   `frontend/src/components/projects/ProjectAdminTable.tsx`, and
   `frontend/src/components/profile/UserAdminTable.tsx`
