@@ -1,8 +1,8 @@
 import type { NextFunction, Request, Response } from 'express';
-import { AppError } from '../errors/app-error';
-import { ProjectService } from '../services/project.service';
-import { createProjectSchema, updateProjectSchema } from '../validators/project.validator';
-import { projectToDto } from '../utils/mappers';
+import { AppError } from '../errors/app-error.js';
+import { ProjectService } from '../services/project.service.js';
+import { projectToDto } from '../utils/mappers.js';
+import { createProjectSchema, updateProjectSchema } from '../validators/project.validator.js';
 
 export class ProjectsController {
   public constructor(private readonly projects: ProjectService) {}
@@ -18,7 +18,7 @@ export class ProjectsController {
 
   public getById = async (request: Request, response: Response, next: NextFunction): Promise<void> => {
     try {
-      const project = await this.projects.getProject(request.params.id);
+      const project = await this.projects.getProject(String(request.params.id));
       response.status(200).json(projectToDto(project));
     } catch (error) {
       next(error);
@@ -33,7 +33,7 @@ export class ProjectsController {
       }
 
       const input = createProjectSchema.parse(request.body);
-      const project = await this.projects.createProject(auth.id, input);
+      const project = await this.projects.createProject(String(auth.id), input);
       response.status(201).json(projectToDto(project));
     } catch (error) {
       next(error);
@@ -48,7 +48,7 @@ export class ProjectsController {
       }
 
       const input = updateProjectSchema.parse(request.body);
-      const project = await this.projects.updateProject(request.params.id, auth.id, input);
+      const project = await this.projects.updateProject(String(request.params.id), String(auth.id), input);
       response.status(200).json(projectToDto(project));
     } catch (error) {
       next(error);
@@ -62,7 +62,7 @@ export class ProjectsController {
         throw new AppError('Forbidden', 403, 'FORBIDDEN');
       }
 
-      const project = await this.projects.archiveProject(request.params.id, auth.id);
+      const project = await this.projects.archiveProject(String(request.params.id), String(auth.id));
       response.status(200).json(projectToDto(project));
     } catch (error) {
       next(error);

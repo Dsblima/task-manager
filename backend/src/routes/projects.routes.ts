@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import type { ProjectsController } from '../controllers/projects.controller';
-import { authenticateRequest, requireAdmin } from '../middleware/auth.middleware';
+import type { ProjectsController } from '../controllers/projects.controller.js';
+import { authenticateRequest, requireAdmin } from '../middleware/auth.middleware.js';
 
 export function createProjectsRouter(controller: ProjectsController): Router {
   const router = Router();

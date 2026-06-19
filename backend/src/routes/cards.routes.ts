@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import type { CardsController } from '../controllers/cards.controller';
-import { authenticateRequest, requireAdmin } from '../middleware/auth.middleware';
+import type { CardsController } from '../controllers/cards.controller.js';
+import { authenticateRequest, requireAdmin } from '../middleware/auth.middleware.js';
 
 export function createCardsRouter(controller: CardsController): Router {
   const router = Router();

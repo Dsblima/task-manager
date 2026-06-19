@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import { ZodError } from 'zod';
-import { AppError } from '../errors/app-error';
+import { AppError } from '../errors/app-error.js';
 
 export function notFoundHandler(
   _request: Request,

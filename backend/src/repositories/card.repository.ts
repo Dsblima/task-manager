@@ -1,5 +1,5 @@
 import { DataSource, Repository } from 'typeorm';
-import { CardEntity } from '../entities';
+import { CardEntity } from '../entities/index.js';
 
 export class CardRepository {
   private readonly repository: Repository<CardEntity>;

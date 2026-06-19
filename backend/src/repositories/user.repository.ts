@@ -1,5 +1,5 @@
 import { DataSource, Repository } from 'typeorm';
-import { UserEntity } from '../entities';
+import { UserEntity } from '../entities/index.js';
 
 export class UserRepository {
   private readonly repository: Repository<UserEntity>;

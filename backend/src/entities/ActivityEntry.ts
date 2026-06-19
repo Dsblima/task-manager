@@ -1,13 +1,13 @@
 import {
-  Column,
-  CreateDateColumn,
-  Entity,
-  ManyToOne,
-  PrimaryGeneratedColumn,
+    Column,
+    CreateDateColumn,
+    Entity,
+    ManyToOne,
+    PrimaryGeneratedColumn,
 } from 'typeorm';
-import type { ActivityType } from '../types/domain';
-import { CardEntity } from './Card';
-import { UserEntity } from './User';
+import type { ActivityType } from '../types/domain.js';
+import { CardEntity } from './Card.js';
+import { UserEntity } from './User.js';
 
 @Entity({ name: 'activity_entries' })
 export class ActivityEntryEntity {

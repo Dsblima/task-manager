@@ -1,8 +1,8 @@
 import type { NextFunction, Request, Response } from 'express';
-import { UserRepository } from '../repositories/user.repository';
-import { updateProfileSchema } from '../validators/auth.validator';
-import { userToDto } from '../utils/mappers';
-import { AppError } from '../errors/app-error';
+import { AppError } from '../errors/app-error.js';
+import { UserRepository } from '../repositories/user.repository.js';
+import { userToDto } from '../utils/mappers.js';
+import { updateProfileSchema } from '../validators/auth.validator.js';
 
 export class UsersController {
   public constructor(private readonly users: UserRepository) {}
@@ -18,7 +18,7 @@ export class UsersController {
 
   public getById = async (request: Request, response: Response, next: NextFunction): Promise<void> => {
     try {
-      const user = await this.users.findById(request.params.id);
+      const user = await this.users.findById(String(request.params.id));
       if (!user) {
         throw new AppError('User not found', 404, 'USER_NOT_FOUND');
       }
@@ -36,7 +36,7 @@ export class UsersController {
         throw new AppError('Unauthorized', 401, 'UNAUTHORIZED');
       }
 
-      const targetId = request.params.id;
+      const targetId = String(request.params.id);
       if (actor.id !== targetId && !actor.isAdmin) {
         throw new AppError('Forbidden', 403, 'FORBIDDEN');
       }
@@ -69,7 +69,7 @@ export class UsersController {
         throw new AppError('Forbidden', 403, 'FORBIDDEN');
       }
 
-      const user = await this.users.findById(request.params.id);
+      const user = await this.users.findById(String(request.params.id));
       if (!user) {
         throw new AppError('User not found', 404, 'USER_NOT_FOUND');
       }

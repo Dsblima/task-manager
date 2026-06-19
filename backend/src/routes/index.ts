@@ -1,14 +1,14 @@
 import { Router } from 'express';
-import type { AuthController } from '../controllers/auth.controller';
-import type { UsersController } from '../controllers/users.controller';
-import type { ProjectsController } from '../controllers/projects.controller';
-import type { CardsController } from '../controllers/cards.controller';
-import type { AdminController } from '../controllers/admin.controller';
-import { createAuthRouter } from './auth.routes';
-import { createUsersRouter } from './users.routes';
-import { createProjectsRouter } from './projects.routes';
-import { createCardsRouter } from './cards.routes';
-import { createAdminRouter } from './admin.routes';
+import type { AdminController } from '../controllers/admin.controller.js';
+import type { AuthController } from '../controllers/auth.controller.js';
+import type { CardsController } from '../controllers/cards.controller.js';
+import type { ProjectsController } from '../controllers/projects.controller.js';
+import type { UsersController } from '../controllers/users.controller.js';
+import { createAdminRouter } from './admin.routes.js';
+import { createAuthRouter } from './auth.routes.js';
+import { createCardsRouter } from './cards.routes.js';
+import { createProjectsRouter } from './projects.routes.js';
+import { createUsersRouter } from './users.routes.js';
 
 export interface RouteControllers {
   readonly auth: AuthController;

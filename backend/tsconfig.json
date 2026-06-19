@@ -5,14 +5,11 @@
     "moduleResolution": "NodeNext",
     "target": "ES2022",
     "outDir": "dist",
+    "noEmit": false,
     "rootDir": "src",
-    "types": ["node", "vitest/globals"],
+    "types": ["node"],
     "experimentalDecorators": true,
-    "emitDecoratorMetadata": true,
-    "baseUrl": ".",
-    "paths": {
-      "@backend/*": ["src/*"]
-    }
+    "emitDecoratorMetadata": false
   },
   "include": ["src", "tests"]
 }

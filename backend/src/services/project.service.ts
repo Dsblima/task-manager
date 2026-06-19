@@ -1,10 +1,10 @@
-import { AppError } from '../errors/app-error';
-import { ActivityEntryEntity, ProjectEntity, ProjectMemberEntity } from '../entities';
-import { ActivityRepository } from '../repositories/activity.repository';
-import { ProjectMemberRepository } from '../repositories/project-member.repository';
-import { ProjectRepository } from '../repositories/project.repository';
-import { UserRepository } from '../repositories/user.repository';
-import type { CreateProjectInput, UpdateProjectInput } from '../validators/project.validator';
+import { ActivityEntryEntity, ProjectEntity, ProjectMemberEntity } from '../entities/index.js';
+import { AppError } from '../errors/app-error.js';
+import { ActivityRepository } from '../repositories/activity.repository.js';
+import { ProjectMemberRepository } from '../repositories/project-member.repository.js';
+import { ProjectRepository } from '../repositories/project.repository.js';
+import { UserRepository } from '../repositories/user.repository.js';
+import type { CreateProjectInput, UpdateProjectInput } from '../validators/project.validator.js';
 
 export class ProjectService {
   public constructor(

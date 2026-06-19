@@ -1,16 +1,16 @@
-import { AppError } from '../errors/app-error';
-import { ActivityEntryEntity, CardEntity, CommentEntity, UserEntity } from '../entities';
-import { ActivityRepository } from '../repositories/activity.repository';
-import { CardRepository } from '../repositories/card.repository';
-import { CommentRepository } from '../repositories/comment.repository';
-import { ProjectRepository } from '../repositories/project.repository';
-import { UserRepository } from '../repositories/user.repository';
+import { ActivityEntryEntity, CardEntity, CommentEntity, UserEntity } from '../entities/index.js';
+import { AppError } from '../errors/app-error.js';
+import { ActivityRepository } from '../repositories/activity.repository.js';
+import { CardRepository } from '../repositories/card.repository.js';
+import { CommentRepository } from '../repositories/comment.repository.js';
+import { ProjectRepository } from '../repositories/project.repository.js';
+import { UserRepository } from '../repositories/user.repository.js';
 import type {
-  AddCommentInput,
-  CreateCardInput,
-  UpdateCardInput,
-  UpdateCardStatusInput,
-} from '../validators/card.validator';
+    AddCommentInput,
+    CreateCardInput,
+    UpdateCardInput,
+    UpdateCardStatusInput,
+} from '../validators/card.validator.js';
 
 const nextStatusMap: Record<CardEntity['status'], readonly CardEntity['status'][]> = {
   created: ['selected'],

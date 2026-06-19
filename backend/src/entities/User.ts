@@ -1,17 +1,17 @@
 import {
-  Column,
-  CreateDateColumn,
-  Entity,
-  Index,
-  OneToMany,
-  PrimaryGeneratedColumn,
-  UpdateDateColumn,
+    Column,
+    CreateDateColumn,
+    Entity,
+    Index,
+    OneToMany,
+    PrimaryGeneratedColumn,
+    UpdateDateColumn,
 } from 'typeorm';
-import { CardEntity } from './Card';
-import { CommentEntity } from './Comment';
-import { ProjectEntity } from './Project';
-import { ProjectMemberEntity } from './ProjectMember';
-import { ActivityEntryEntity } from './ActivityEntry';
+import { ActivityEntryEntity } from './ActivityEntry.js';
+import { CardEntity } from './Card.js';
+import { CommentEntity } from './Comment.js';
+import { ProjectEntity } from './Project.js';
+import { ProjectMemberEntity } from './ProjectMember.js';
 
 @Entity({ name: 'users' })
 export class UserEntity {

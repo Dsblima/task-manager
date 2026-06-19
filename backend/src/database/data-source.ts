@@ -1,3 +1,4 @@
+import dotenv from 'dotenv';
 import 'reflect-metadata';
 import { DataSource } from 'typeorm';
 import {
@@ -7,11 +8,12 @@ import {
   ProjectEntity,
   ProjectMemberEntity,
   UserEntity,
-} from '../entities';
+} from '../entities/index.js';
 
+dotenv.config();
 export const AppDataSource = new DataSource({
   type: 'postgres',
-  url: process.env.DATABASE_URL,
+  url: process.env.DATABASE_URL as string,
   entities: [
     UserEntity,
     ProjectEntity,
@@ -20,7 +22,7 @@ export const AppDataSource = new DataSource({
     CommentEntity,
     ActivityEntryEntity,
   ],
-  migrations: ['src/migrations/*.ts'],
+  migrations: process.env.NODE_ENV === 'production' ? ['dist/migrations/*.js'] : ['src/migrations/*.ts'],
   synchronize: false,
   logging: false,
 });

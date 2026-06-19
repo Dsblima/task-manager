@@ -1,5 +1,5 @@
 import { DataSource, Repository } from 'typeorm';
-import { ActivityEntryEntity } from '../entities';
+import { ActivityEntryEntity } from '../entities/index.js';
 
 export class ActivityRepository {
   private readonly repository: Repository<ActivityEntryEntity>;

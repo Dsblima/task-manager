@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
-import { AppError } from '../errors/app-error';
-import { AdminService } from '../services/admin.service';
+import { AppError } from '../errors/app-error.js';
+import { AdminService } from '../services/admin.service.js';
 
 export class AdminController {
   public constructor(private readonly admin: AdminService) {}
@@ -11,7 +11,7 @@ export class AdminController {
         throw new AppError('Forbidden', 403, 'FORBIDDEN');
       }
 
-      await this.admin.promoteUser(request.params.id, request.auth.id);
+      await this.admin.promoteUser(String(request.params.id), String(request.auth?.id));
       response.status(204).send();
     } catch (error) {
       next(error);
@@ -24,7 +24,7 @@ export class AdminController {
         throw new AppError('Forbidden', 403, 'FORBIDDEN');
       }
 
-      await this.admin.revokeAdmin(request.params.id, request.auth.id);
+      await this.admin.revokeAdmin(String(request.params.id), String(request.auth?.id));
       response.status(204).send();
     } catch (error) {
       next(error);
@@ -37,7 +37,7 @@ export class AdminController {
         throw new AppError('Forbidden', 403, 'FORBIDDEN');
       }
 
-      await this.admin.removeUser(request.params.id);
+      await this.admin.removeUser(String(request.params.id));
       response.status(204).send();
     } catch (error) {
       next(error);
@@ -54,7 +54,7 @@ export class AdminController {
         throw new AppError('Forbidden', 403, 'FORBIDDEN');
       }
 
-      await this.admin.archiveProject(request.params.id, request.auth.id);
+      await this.admin.archiveProject(String(request.params.id), String(request.auth?.id));
       response.status(204).send();
     } catch (error) {
       next(error);
@@ -71,7 +71,7 @@ export class AdminController {
         throw new AppError('Forbidden', 403, 'FORBIDDEN');
       }
 
-      await this.admin.reopenCard(request.params.id, request.auth.id);
+      await this.admin.reopenCard(String(request.params.id), String(request.auth?.id));
       response.status(204).send();
     } catch (error) {
       next(error);

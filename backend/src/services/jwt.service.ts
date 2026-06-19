@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import type { JwtPayload } from '../types/api';
+import type { JwtPayload } from '../types/api.js';
 
 export class JwtService {
   public sign(payload: JwtPayload): string {

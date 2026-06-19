@@ -1,13 +1,13 @@
 import type { NextFunction, Request, Response } from 'express';
-import { AppError } from '../errors/app-error';
-import { CardService } from '../services/card.service';
+import { AppError } from '../errors/app-error.js';
+import { CardService } from '../services/card.service.js';
+import { cardToDto, commentToDto } from '../utils/mappers.js';
 import {
-  addCommentSchema,
-  createCardSchema,
-  updateCardSchema,
-  updateCardStatusSchema,
-} from '../validators/card.validator';
-import { cardToDto, commentToDto } from '../utils/mappers';
+    addCommentSchema,
+    createCardSchema,
+    updateCardSchema,
+    updateCardStatusSchema,
+} from '../validators/card.validator.js';
 
 export class CardsController {
   public constructor(private readonly cards: CardService) {}
@@ -23,7 +23,7 @@ export class CardsController {
 
   public getById = async (request: Request, response: Response, next: NextFunction): Promise<void> => {
     try {
-      const card = await this.cards.getCard(request.params.id);
+      const card = await this.cards.getCard(String(request.params.id));
       response.status(200).json({
         ...cardToDto(card),
         comments: card.comments.map(commentToDto),
@@ -64,13 +64,13 @@ export class CardsController {
         throw new AppError('Unauthorized', 401, 'UNAUTHORIZED');
       }
 
-      const existing = await this.cards.getCard(request.params.id);
+      const existing = await this.cards.getCard(String(request.params.id));
       if (existing.createdById !== auth.id && !auth.isAdmin) {
         throw new AppError('Forbidden', 403, 'FORBIDDEN');
       }
 
       const input = updateCardSchema.parse(request.body);
-      const card = await this.cards.updateCard(request.params.id, auth.id, input);
+      const card = await this.cards.updateCard(String(request.params.id), String(auth.id), input);
       response.status(200).json(cardToDto(card));
     } catch (error) {
       next(error);
@@ -84,12 +84,12 @@ export class CardsController {
         throw new AppError('Unauthorized', 401, 'UNAUTHORIZED');
       }
 
-      const existing = await this.cards.getCard(request.params.id);
+      const existing = await this.cards.getCard(String(request.params.id));
       if (existing.createdById !== auth.id && !auth.isAdmin) {
         throw new AppError('Forbidden', 403, 'FORBIDDEN');
       }
 
-      await this.cards.deleteCard(request.params.id);
+      await this.cards.deleteCard(String(request.params.id));
       response.status(204).send();
     } catch (error) {
       next(error);
@@ -108,7 +108,7 @@ export class CardsController {
       }
 
       const input = updateCardStatusSchema.parse(request.body);
-      const card = await this.cards.changeStatus(request.params.id, auth.id, input);
+      const card = await this.cards.changeStatus(String(request.params.id), String(auth.id), input);
       response.status(200).json(cardToDto(card));
     } catch (error) {
       next(error);
@@ -122,7 +122,7 @@ export class CardsController {
         throw new AppError('Unauthorized', 401, 'UNAUTHORIZED');
       }
 
-      const card = await this.cards.reopen(request.params.id, auth.id);
+      const card = await this.cards.reopen(String(request.params.id), String(auth.id));
       response.status(200).json(cardToDto(card));
     } catch (error) {
       next(error);
@@ -141,7 +141,7 @@ export class CardsController {
       }
 
       const input = addCommentSchema.parse(request.body);
-      const comment = await this.cards.addComment(request.params.id, auth.id, input);
+      const comment = await this.cards.addComment(String(request.params.id), String(auth.id), input);
       response.status(201).json(commentToDto(comment));
     } catch (error) {
       next(error);

@@ -1,9 +1,9 @@
-import { AppError } from '../errors/app-error';
-import { ActivityEntryEntity } from '../entities';
-import { ActivityRepository } from '../repositories/activity.repository';
-import { CardRepository } from '../repositories/card.repository';
-import { ProjectRepository } from '../repositories/project.repository';
-import { UserRepository } from '../repositories/user.repository';
+import { ActivityEntryEntity } from '../entities/index.js';
+import { AppError } from '../errors/app-error.js';
+import { ActivityRepository } from '../repositories/activity.repository.js';
+import { CardRepository } from '../repositories/card.repository.js';
+import { ProjectRepository } from '../repositories/project.repository.js';
+import { UserRepository } from '../repositories/user.repository.js';
 
 export class AdminService {
   public constructor(

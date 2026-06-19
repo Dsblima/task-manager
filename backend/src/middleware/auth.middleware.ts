@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from 'express';
-import { AppError } from '../errors/app-error';
-import { JwtService } from '../services/jwt.service';
-import type { AuthenticatedUser } from '../types/api';
+import { AppError } from '../errors/app-error.js';
+import { JwtService } from '../services/jwt.service.js';
+import type { AuthenticatedUser } from '../types/api.js';
 
 declare global {
   namespace Express {

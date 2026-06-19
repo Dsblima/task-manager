@@ -1,9 +1,9 @@
-import { AppError } from '../errors/app-error';
-import { UserEntity } from '../entities';
-import { JwtService } from './jwt.service';
-import { PasswordService } from './password.service';
-import { UserRepository } from '../repositories/user.repository';
-import type { RegisterInput, UpdateProfileInput, LoginInput } from '../validators/auth.validator';
+import { UserEntity } from '../entities/index.js';
+import { AppError } from '../errors/app-error.js';
+import { UserRepository } from '../repositories/user.repository.js';
+import type { LoginInput, RegisterInput, UpdateProfileInput } from '../validators/auth.validator.js';
+import { JwtService } from './jwt.service.js';
+import { PasswordService } from './password.service.js';
 
 export interface AuthUserDto {
   readonly id: string;
@@ -31,7 +31,6 @@ export class AuthService {
     if (existing) {
       throw new AppError('Email already in use', 409, 'EMAIL_TAKEN');
     }
-
     const user = new UserEntity();
     user.name = input.name.trim();
     user.email = input.email.toLowerCase().trim();

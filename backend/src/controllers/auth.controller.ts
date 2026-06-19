@@ -1,7 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
-import { AuthService } from '../services/auth.service';
-import { loginSchema, registerSchema, updateProfileSchema } from '../validators/auth.validator';
-import { userToDto } from '../utils/mappers';
+import { AuthService } from '../services/auth.service.js';
+import { loginSchema, registerSchema, updateProfileSchema } from '../validators/auth.validator.js';
 
 export class AuthController {
   public constructor(private readonly authService: AuthService) {}

@@ -1,5 +1,5 @@
 import { DataSource, Repository } from 'typeorm';
-import { CommentEntity } from '../entities';
+import { CommentEntity } from '../entities/index.js';
 
 export class CommentRepository {
   private readonly repository: Repository<CommentEntity>;

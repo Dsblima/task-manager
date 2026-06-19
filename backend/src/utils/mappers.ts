@@ -1,19 +1,19 @@
 import type {
-  ActivityEntryEntity,
-  CardEntity,
-  CommentEntity,
-  ProjectEntity,
-  ProjectMemberEntity,
-  UserEntity,
-} from '../entities';
+    ActivityEntryEntity,
+    CardEntity,
+    CommentEntity,
+    ProjectEntity,
+    ProjectMemberEntity,
+    UserEntity,
+} from '../entities/index.js';
 import type {
-  ActivityType,
-  CardDto,
-  CardStatus,
-  ProjectDto,
-  ProjectStatus,
-  UserDto,
-} from '../types/domain';
+    ActivityType,
+    CardDto,
+    CardStatus,
+    ProjectDto,
+    ProjectStatus,
+    UserDto,
+} from '../types/domain.js';
 
 export const userToDto = (user: UserEntity): UserDto => ({
   id: user.id,

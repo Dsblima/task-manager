@@ -1,13 +1,13 @@
 import {
-  Column,
-  CreateDateColumn,
-  Entity,
-  ManyToOne,
-  PrimaryGeneratedColumn,
-  UpdateDateColumn,
+    Column,
+    CreateDateColumn,
+    Entity,
+    ManyToOne,
+    PrimaryGeneratedColumn,
+    UpdateDateColumn,
 } from 'typeorm';
-import { CardEntity } from './Card';
-import { UserEntity } from './User';
+import { CardEntity } from './Card.js';
+import { UserEntity } from './User.js';
 
 @Entity({ name: 'comments' })
 export class CommentEntity {
