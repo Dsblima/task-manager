@@ -1,13 +1,13 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { AppShell } from '../components/layout/AppShell';
 import { ProtectedRoute } from '../components/layout/ProtectedRoute';
-import { LandingPage } from '../pages/LandingPage/LandingPage';
-import { AuthPage } from '../pages/AuthPage/AuthPage';
-import { DashboardPage } from '../pages/DashboardPage/DashboardPage';
-import { ProjectPage } from '../pages/ProjectPage/ProjectPage';
-import { CardDetailsPage } from '../pages/CardDetailsPage/CardDetailsPage';
-import { ProfilePage } from '../pages/ProfilePage/ProfilePage';
 import { AdminPage } from '../pages/AdminPage/AdminPage';
+import { AuthPage } from '../pages/AuthPage/AuthPage';
+import { CardDetailsPage } from '../pages/CardDetailsPage/CardDetailsPage';
+import { DashboardPage } from '../pages/DashboardPage/DashboardPage';
+import { LandingPage } from '../pages/LandingPage/LandingPage';
+import { ProfilePage } from '../pages/ProfilePage/ProfilePage';
+import { ProjectPage } from '../pages/ProjectPage/ProjectPage';
 
 export const router = createBrowserRouter([
   {

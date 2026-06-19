@@ -30,4 +30,3 @@ export function useTheme(): ThemeContextValue {
 
   return value;
 }
-

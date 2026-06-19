@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../hooks/useAuth';
-import { Input } from '../../components/shared/Input';
 import { Button } from '../../components/shared/Button';
+import { Input } from '../../components/shared/Input';
+import { useAuth } from '../../hooks/useAuth';
 
 export function AuthPage(): JSX.Element {
   const navigate = useNavigate();
